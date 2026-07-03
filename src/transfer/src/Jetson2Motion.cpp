@@ -179,7 +179,7 @@ public:
 
             std_msgs::msg::Float64 ultrasound_distance;
             ultrasound_distance.data = robot_state->ultrasound[1];
-            ultrasound_pub_->publish(ultrasound_distance);
+            // ultrasound_pub_->publish(ultrasound_distance);
             
             geometry_msgs::msg::TransformStamped leg_odom_trans;       
             leg_odom_trans.header.stamp = rclcpp::Clock(RCL_STEADY_TIME).now();
