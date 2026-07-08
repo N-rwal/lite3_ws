@@ -1,0 +1,12 @@
+navigation:
+
+
+mapping:
+ros2 launch lite3_nav slam.launch.py
+
+run path:
+ros2 service call /nav_control std_srvs/srv/SetBool "{data: true}"
+***Can be different, watch log***
+
+update:
+./update.sh

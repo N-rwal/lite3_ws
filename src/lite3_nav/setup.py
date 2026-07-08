@@ -11,7 +11,9 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        ('share/lite3_nav/launch', glob('launch/*.py'))
+        ('share/lite3_nav/launch', glob('launch/*.py')),
+        ('share/lite3_nav/config', glob('config/*.yaml'))
+
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +29,7 @@ setup(
     entry_points={
         'console_scripts': [
             'heartbeat = lite3_nav.heartbeat:main',
+            'scan_angle_filter = lite3_nav.scan_angle_filter:main',
         ],
     },
 )
