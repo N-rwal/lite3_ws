@@ -12,7 +12,9 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/lite3_nav/launch', glob('launch/*.py')),
-        ('share/lite3_nav/config', glob('config/*.yaml'))
+        ('share/lite3_nav/config', glob('config/*.yaml')),
+        ('share/lite3_nav/map', glob('map/*'))
+
 
     ],
     install_requires=['setuptools'],
