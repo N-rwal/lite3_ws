@@ -161,19 +161,14 @@ def generate_launch_description():
 
     return LaunchDescription([
         transfer_launch,
-        heartbeat,
         lidar_launch,
         laser_tf,
         scan_filter,
         rf2o_node,
         ekf_node,
         pub_map,
-        
-        TimerAction(
-            period=12.0,
-            actions=[nav_mode, get_up]
-        ),
-        
+        TimerAction(period=5.0, actions=[heartbeat]),
+        TimerAction(period=6.0, actions=[nav_mode, get_up]),
         localization,
         navigation
     ])
