@@ -32,6 +32,7 @@ setup(
         'console_scripts': [
             'heartbeat = lite3_nav.heartbeat:main',
             'scan_angle_filter = lite3_nav.scan_angle_filter:main',
+            'sequential_nav = lite3_nav.sequential_nav:main',
         ],
     },
 )

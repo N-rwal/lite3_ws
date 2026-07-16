@@ -14,7 +14,7 @@ from geometry_msgs.msg import PoseStamped
 
 class SequentialNavTest(Node):
     def __init__(self):
-        super().__init__('sequential_nav_test')
+        super().__init__('sequential_nav')
         
         self.client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
 
@@ -58,19 +58,18 @@ class SequentialNavTest(Node):
     def run_sequence(self):
         i = 0
         for i in range (0,3):
-            self.send_goal(self.make_pose(-46.2362, 73.379, -1.29229)) #main entrance
+            self.send_goal(self.make_pose(0.350207, -0.235276, -1.60906))
             time.sleep(1.0)
-            self.send_goal(self.make_pose(-51.2816, 68.0833, -3.08686)) #front main entrance
+            self.send_goal(self.make_pose(2.67094, 0.0595254, 0.124448))
             time.sleep(1.0)
-            self.send_goal(self.make_pose(-55.4247, 72.4208, 1.56608)) #main entrance
+            self.send_goal(self.make_pose(5.81585, 0.184174, 0.916677))
             time.sleep(1.0)
-            self.send_goal(self.make_pose(-50.5007, 77.558, -0.357111)) #second hall
+            self.send_goal(self.make_pose(5.84904, 2.02162, 1.60532))
             time.sleep(1.0)
-            
-        
-        #self.send_goal(self.make_pose(20.0, 20.0, math.pi))
-        #time.sleep(1.0)
-        #self.send_goal(self.make_pose(15.0, 15.0, math.pi))
+            self.send_goal(self.make_pose(5.90695, 0.289194, -1.60505))
+            time.sleep(1.0)
+            self.send_goal(self.make_pose(0.631561, -0.394678, -3.05455))
+            time.sleep(1.0)
 
 def main():
     rclpy.init()

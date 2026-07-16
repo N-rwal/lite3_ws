@@ -1,11 +1,8 @@
 import os
-
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, ExecuteProcess, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-
 from launch_ros.actions import Node
-
 from ament_index_python.packages import get_package_share_directory
 
 
@@ -80,7 +77,8 @@ def generate_launch_description():
             "odom_frame_id": "odom",
 
             "init_pose_from_topic": "",
-            "freq": 20.0
+            "freq": 10.0,
+            "init_pose_from_topic": ""
         }]
     )
 
@@ -96,6 +94,25 @@ def generate_launch_description():
                 "ekf.yaml"
             )
         ]
+    )
+
+    nav_mode = ExecuteProcess(
+        cmd=[
+            "ros2", "topic", "pub", "--once",
+            "/simple_cmd",
+            "transfer_interfaces/msg/MotionSimpleCMD",
+            "{cmd_code: 0x21010C03, size: 0, type: 0}"
+        ],
+        output="screen"
+    )
+    get_up = ExecuteProcess(
+        cmd=[
+            "ros2", "topic", "pub", "--once",
+            "/simple_cmd",
+            "transfer_interfaces/msg/MotionSimpleCMD",
+            "{cmd_code: 0x21010202, size: 0, type: 0}"
+        ],
+        output="screen"
     )
 
 
@@ -119,11 +136,12 @@ def generate_launch_description():
 
     return LaunchDescription([
         transfer_launch,
-        heartbeat,
         lidar_launch,
         laser_tf,
         rf2o_node,
         ekf_node,
-        scan_filter,
+        TimerAction(period=5.0, actions=[heartbeat]),
+        TimerAction(period=6.0, actions=[nav_mode, get_up]),
+        #scan_filter,
         slam
     ])

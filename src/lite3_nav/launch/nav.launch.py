@@ -118,6 +118,13 @@ def generate_launch_description():
         output="screen"
     )
 
+    controller_node = Node(
+        package='go2_robot_sdk',
+        executable='nav_controller',
+        name='nav_controller',
+        output='screen'
+    )
+
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
@@ -160,15 +167,16 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        transfer_launch,
-        lidar_launch,
-        laser_tf,
-        scan_filter,
-        rf2o_node,
-        ekf_node,
-        pub_map,
-        TimerAction(period=5.0, actions=[heartbeat]),
-        TimerAction(period=6.0, actions=[nav_mode, get_up]),
+        transfer_launch,    #the udp - ros bridge
+        lidar_launch,   #launch the lidar
+        laser_tf,   #attach laser to base_link
+        #scan_filter,    #future 180 degree mask
+        rf2o_node,  #laser odometry
+        ekf_node,   #laser odom and imu fuse
+        #pub_map,   #debug map tf
+        TimerAction(period=5.0, actions=[heartbeat]),   #wait for transfer, then keep heartbeat
+        TimerAction(period=6.0, actions=[nav_mode, get_up]),    #after heartbeat, set robot in nav, rise
         localization,
-        navigation
+        navigation,
+        controller_node #service call listener for sequential nav points
     ])

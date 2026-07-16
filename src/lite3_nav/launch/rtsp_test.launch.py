@@ -22,7 +22,7 @@ def generate_launch_description():
         Node(
             package='tf2_ros',
             executable='static_transform_publisher',
-            name='cam_1_tf',
+            name='camera_tf',
             arguments=[
                 '0.25',
                 '0.0',
@@ -31,24 +31,24 @@ def generate_launch_description():
                 '0.0',
                 '0.0',
                 'base_link',
-                'cam_1_link'
+                'camera_link'
             ]
         ),
 
         Node(
             package='gscam',
             executable='gscam_node',
-            name='cam_1',
+            name='camera',
             output='screen',
             parameters=[
                 {
                     'gscam_config': pipeline,
-                    'frame_id': 'cam_1_link',
+                    'frame_id': 'camera_link',
                     'use_gst_timestamps': True
                 }
             ],
             remappings=[
-                ('image_raw', '/cam_1/color/image_raw')
+                ('image_raw', '/camera/color/image_raw')
             ]
         )
     ])
