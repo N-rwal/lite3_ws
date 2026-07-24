@@ -29,7 +29,6 @@ def generate_launch_description():
         "videoconvert"
     )
 
-
     return LaunchDescription([
 
         Node(
@@ -37,15 +36,15 @@ def generate_launch_description():
             executable='static_transform_publisher',
             name='camera_tf',
             arguments=[
-                '0.25',
-                '0.0',
-                '0.0',
-                '0.0',
-                '0.0',
-                '0.0',
-                'base_link',
-                'camera_link'
-            ]
+                    '0.25',
+                    '0.0',
+                    '0.0',
+                    '1.5708',     # roll +90°
+                    '0.0',
+                    '-1.5708',    # yaw -90°
+                    'base_link',
+                    'camera_link'
+                ]
         ),
         Node(
             package='gscam',
