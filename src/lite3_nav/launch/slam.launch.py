@@ -54,7 +54,7 @@ def generate_launch_description():
             "0.1",      # x
             "0.0",      # y
             "0.1",      # z
-            "0.0",
+            "0.0",      #-1.5708
             "0.0",
             "0.0",
             "base_link",

@@ -290,7 +290,7 @@ def generate_launch_description():
         ),
 
         TimerAction(
-            period=8.0,
+            period=7.5,
             actions=[
                 nav_mode,
                 get_up
